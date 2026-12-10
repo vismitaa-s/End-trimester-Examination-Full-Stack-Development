@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -20,7 +21,7 @@ const feedbackRoutes = require('./routes/feedbackRoutes');
 
 const app = express();
 
-// Trust Render's reverse proxy
+// Trust reverse proxy (Vercel / Render)
 app.set('trust proxy', 1);
 
 // Production security headers (allow CDN assets on /feedback and external post images)
@@ -29,9 +30,6 @@ app.use(
     contentSecurityPolicy: false,
   })
 );
-
-// Connect to MongoDB Atlas
-connectDB();
 
 // Parse comma-separated allowed origins from CLIENT_URL
 const normalizeOrigin = (url) => (url || '').trim().replace(/\/+$/, '');
@@ -54,7 +52,7 @@ app.use(
       }
 
       console.warn(
-        `[CORS] Blocked origin: "${origin}". Add this URL to CLIENT_URL on Render (currently configured: "${process.env.CLIENT_URL || 'none'}").`
+        `[CORS] Blocked origin: "${origin}". Add this URL to CLIENT_URL (currently configured: "${process.env.CLIENT_URL || 'none'}").`
       );
       return callback(new ApiError(`CORS policy blocked origin: ${origin}`, 403));
     },
@@ -67,15 +65,32 @@ app.use(express.json({ limit: '1mb' }));
 app.use(morgan('dev'));
 
 // Serve standalone vanilla HTML/JS feedback page at /feedback
-app.use('/feedback', express.static(path.join(__dirname, '../static')));
+const localStaticDir = path.join(__dirname, 'static');
+const rootStaticDir = path.join(__dirname, '../static');
+const staticDir = fs.existsSync(localStaticDir) ? localStaticDir : rootStaticDir;
 
-// Health check endpoint used by Render and frontend wake-up check
+app.use('/feedback', express.static(staticDir));
+app.get('/feedback', (req, res) => {
+  res.sendFile(path.join(staticDir, 'index.html'));
+});
+
+// Health check endpoint (responds immediately without waiting on DB)
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
     status: 'ok',
     time: new Date().toISOString(),
   });
+});
+
+// Ensure MongoDB Atlas connection is ready before handling data routes (serverless-safe)
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB({ exitOnError: false });
+    return next();
+  } catch (error) {
+    return next(new ApiError(`Database connection failed: ${error.message}`, 500));
+  }
 });
 
 // API routes
@@ -98,8 +113,10 @@ if (require.main === module) {
     console.error('PORT environment variable is not set.');
     process.exit(1);
   }
-  app.listen(PORT, () => {
-    console.log(`Threadly server listening on port ${PORT}`);
+  connectDB({ exitOnError: true }).then(() => {
+    app.listen(PORT, () => {
+      console.log(`Threadly server listening on port ${PORT}`);
+    });
   });
 }
 

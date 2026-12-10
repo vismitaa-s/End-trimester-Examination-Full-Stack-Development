@@ -6,10 +6,10 @@ Threadly is a full-stack Reddit-style community discussion platform built with t
 
 ## Live Deployment URLs
 
-- **Frontend (Vercel)**: `https://your-threadly-app.vercel.app` *(update with your Vercel URL)*
-- **Backend API (Render)**: `https://threadly-api.onrender.com` *(update with your Render URL)*
-- **Health Check**: `https://threadly-api.onrender.com/api/health`
-- **Static Feedback Page**: `https://threadly-api.onrender.com/feedback`
+- **Frontend (Vercel)**: `https://your-threadly-app.vercel.app` *(update after Vercel deploy)*
+- **Backend API (Vercel Serverless)**: `https://your-threadly-api.vercel.app` *(update after Vercel deploy)*
+- **Health Check**: `https://your-threadly-api.vercel.app/api/health`
+- **Static Feedback Page**: `https://your-threadly-api.vercel.app/feedback`
 
 ---
 
@@ -67,25 +67,26 @@ threadly/
 
 ---
 
-## Cloud Deployment Steps
+## Cloud Deployment Steps (MongoDB Atlas + Vercel)
 
 1. **MongoDB Atlas**:
-   - Create a free **M0** cluster, add a database user, allow Network Access from `0.0.0.0/0` (required for Render), and copy the SRV connection string targeting `/threadly`.
+   - Create a free **M0** cluster, add a database user, allow Network Access from `0.0.0.0/0`, and copy the SRV connection string targeting `/threadly`.
 2. **Seed MongoDB Atlas** (one-time from `threadly/server`):
    - Set `MONGO_URI` in `server/.env`, then run `npm install` and `node seed.js`.
    - Demo accounts seeded: `elena@threadly.dev`, `marcus@threadly.dev`, `claire@threadly.dev` (password: `Password123!`).
 3. **Push to GitHub**:
-   - Push this monorepo (`client/`, `server/`, `static/`, `render.yaml`) to a GitHub repository.
-4. **Deploy Backend on Render**:
-   - Create a **New Blueprint** (or Web Service using `render.yaml`: root `server`, build `npm install`, start `node server.js`, health check `/api/health`).
-   - Fill `MONGO_URI`, `JWT_SECRET`, and a temporary `CLIENT_URL`, then verify `https://<render-url>/api/health` returns `{ "success": true, "status": "ok" }`.
-5. **Deploy Frontend on Vercel**:
-   - Import the GitHub repo, set **Root Directory** to `client`, **Framework Preset** to `Vite`, **Build Command** to `npm run build`, **Output Directory** to `dist`, and add `VITE_API_URL=https://<render-url>/api`.
-   - `client/vercel.json` rewrites all routes to `/index.html` for React Router refresh support.
+   - Push this monorepo (`client/`, `server/`, `static/`) to a GitHub repository.
+4. **Deploy Backend on Vercel** (`Root Directory = server`):
+   - Import the GitHub repo on [vercel.com/new](https://vercel.com/new), set **Root Directory** to `server`, **Framework Preset** to `Other`.
+   - Add environment variables: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (temporary placeholder until step 5), `NODE_ENV=production`.
+   - Deploy and verify `https://<backend-vercel-url>/api/health` returns `{ "success": true, "status": "ok" }`.
+5. **Deploy Frontend on Vercel** (`Root Directory = client`):
+   - Import the same GitHub repo as a second Vercel project, set **Root Directory** to `client`, **Framework Preset** to `Vite`, **Build Command** to `npm run build`, **Output Directory** to `dist`.
+   - Add `VITE_API_URL=https://<backend-vercel-url>/api` and deploy (`client/vercel.json` handles SPA rewrites).
 6. **Connect CORS**:
-   - Copy your Vercel URL into `CLIENT_URL` in Render's Environment tab (comma-separate preview URLs if needed) and redeploy the Render service.
-7. **Update Static Feedback App Links** *(optional if using custom Render/Vercel domain)*:
-   - Update `DEPLOYED_API_URL` and `DEPLOYED_APP_URL` at the top of `static/app.js` and push to `main`.
+   - Paste your frontend Vercel URL into `CLIENT_URL` on the backend Vercel project and redeploy the backend.
+7. **Optional Alternative (Render)**:
+   - `render.yaml` is also included if you ever prefer deploying `server/` as a persistent Render Web Service.
 
 ---
 

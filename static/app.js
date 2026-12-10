@@ -1,9 +1,9 @@
-// Cloud deployment configuration: replace with your deployed Render API and Vercel frontend URLs
-const DEPLOYED_API_URL = 'https://threadly-api.onrender.com/api';
+// Cloud deployment configuration: replace with your deployed backend API and Vercel frontend URLs
+const DEPLOYED_API_URL = 'https://threadly-api.vercel.app/api';
 const DEPLOYED_APP_URL = 'https://threadly-client.vercel.app';
 
-// When served directly by Express at https://<render-service>.onrender.com/feedback, use same-origin /api
-const API_BASE = window.location.hostname.endsWith('.onrender.com')
+// When served directly by Express at /feedback on the backend domain, use same-origin /api
+const API_BASE = window.location.pathname.startsWith('/feedback')
   ? `${window.location.origin}/api`
   : DEPLOYED_API_URL;
 

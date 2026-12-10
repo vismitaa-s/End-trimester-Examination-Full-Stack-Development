@@ -34,20 +34,20 @@ Implemented as a responsive two-column workspace (`client/src/pages/CreatePostPa
 
 ## 3. System Architecture
 
-Threadly follows a decoupled cloud MERN monorepo architecture deployed across **Vercel**, **Render**, and **MongoDB Atlas**:
+Threadly follows a decoupled cloud MERN monorepo architecture deployed across **Vercel** (Frontend SPA + Serverless API) and **MongoDB Atlas**:
 
 ```mermaid
 flowchart LR
-  User["Browser (Desktop / Mobile)"] --> Vercel["React 18 + Vite SPA (Vercel)"]
-  User --> Static["Static Feedback Page (/feedback on Render)"]
-  Vercel -- "HTTPS REST + Bearer JWT (VITE_API_URL)" --> Render["Express.js API (Render)"]
-  Static -- "fetch() POST/GET /api/feedback" --> Render
-  Render -- "Mongoose ODM (MONGO_URI)" --> Atlas["MongoDB Atlas (threadly DB)"]
+  User["Browser (Desktop / Mobile)"] --> VercelWeb["React 18 + Vite SPA (Vercel)"]
+  User --> Static["Static Feedback Page (/feedback on Vercel API)"]
+  VercelWeb -- "HTTPS REST + Bearer JWT (VITE_API_URL)" --> VercelApi["Express.js Serverless API (Vercel)"]
+  Static -- "fetch() POST/GET /api/feedback" --> VercelApi
+  VercelApi -- "Mongoose ODM (MONGO_URI)" --> Atlas["MongoDB Atlas (threadly DB)"]
 ```
 
 ### Tech Stack & Cloud Configuration
-- **Frontend (`client/`)**: React 18, Vite, React Router v6 (`client/vercel.json` SPA rewrites), Axios (`30s` timeout, automatic single 3-second retry on transient `GET` failures, `ServerWakeupBanner` polling `/api/health` during Render cold starts), Tailwind CSS v3, `lucide-react`, and `recharts`.
-- **Backend (`server/`)**: Node.js (`>=18`), Express.js, `helmet`, `cors` (comma-separated `CLIENT_URL` allowlist + blocked-origin logging), `express-validator`, `bcryptjs`, `jsonwebtoken` (stateless `Authorization: Bearer <token>`), and `morgan`.
+- **Frontend (`client/`)**: React 18, Vite, React Router v6 (`client/vercel.json` SPA rewrites), Axios (`30s` timeout, automatic single 3-second retry on transient `GET` failures, `ServerWakeupBanner` checking `/api/health`), Tailwind CSS v3, `lucide-react`, and `recharts`.
+- **Backend (`server/`)**: Node.js (`>=18`), Express.js exported via `server/api/index.js` + `server/vercel.json`, `helmet`, `cors` (comma-separated `CLIENT_URL` allowlist + blocked-origin logging), `express-validator`, `bcryptjs`, `jsonwebtoken` (stateless `Authorization: Bearer <token>`), and `morgan`.
 - **Database**: MongoDB Atlas (`threadly` database) with 6 Mongoose schemas:
   - `User` (`username`, `email`, hashed `password`, `karma`, `joinedCommunities`)
   - `Community` (`name`, `description`, `rules`, `settings`, `members`, `creator`)
