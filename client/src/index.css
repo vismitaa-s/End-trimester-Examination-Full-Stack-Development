@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-creme text-ink font-sans;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-burgundy ring-offset-2 ring-offset-creme;
+  }
+}
+
+.font-editorial {
+  @apply font-display uppercase tracking-[0.14em];
+}
+
+/* Highlight animation used when jumping to a branch from ThreadMinimap */
+@keyframes thread-highlight-pulse {
+  0% {
+    background-color: rgba(201, 164, 165, 0.55);
+    box-shadow: 0 0 0 3px #6D0E13;
+  }
+  70% {
+    background-color: rgba(201, 164, 165, 0.35);
+    box-shadow: 0 0 0 2px #C9A4A5;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.branch-highlight {
+  animation: thread-highlight-pulse 2.2s ease-out;
+}

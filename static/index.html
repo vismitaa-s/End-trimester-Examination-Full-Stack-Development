@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threadly — Send Feedback</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              creme: '#EEE4DA',
+              sand: '#DBC4AC',
+              dusty: '#C9A4A5',
+              burgundy: '#6D0E13',
+              ink: '#2B1A1A',
+            },
+            fontFamily: {
+              display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-creme text-ink font-sans min-h-screen flex flex-col antialiased">
+    <!-- Header & Navigation -->
+    <header class="bg-burgundy text-creme shadow-md">
+      <nav
+        aria-label="Static page navigation"
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <a
+          id="brand-app-link"
+          href="https://threadly-client.vercel.app"
+          class="font-display uppercase tracking-[0.2em] text-2xl font-bold text-creme hover:opacity-90"
+        >
+          Threadly
+        </a>
+        <div class="flex items-center gap-4 text-xs sm:text-sm font-medium">
+          <a href="#features" class="hover:underline">Features</a>
+          <a href="#feedback-form-section" class="hover:underline">Send Feedback</a>
+          <a href="#recent-feedback" class="hover:underline">Recent Notes</a>
+          <a
+            id="open-app-link"
+            href="https://threadly-client.vercel.app"
+            class="px-4 py-1.5 rounded-full bg-creme text-burgundy font-semibold hover:bg-sand transition-colors"
+          >
+            Open App
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-12">
+      <!-- Hero Section -->
+      <section class="bg-sand/80 border border-sand rounded-2xl p-8 sm:p-10 text-center space-y-4 shadow-sm">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-dusty text-ink text-xs font-semibold uppercase tracking-widest">
+          Community Voice
+        </span>
+        <h1 class="font-display uppercase tracking-[0.14em] text-3xl sm:text-5xl font-bold text-burgundy">
+          Shape the Future of Threadly
+        </h1>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-ink/90 leading-relaxed">
+          We built Threadly to make community conversations calmer, clearer, and easier to navigate.
+          Share feature ideas, report rough edges, or tell us how the Thread Overview and Rule-Aware
+          Composer work for you.
+        </p>
+      </section>
+
+      <!-- 3 Feature Cards -->
+      <section id="features" aria-labelledby="features-heading" class="space-y-5">
+        <h2
+          id="features-heading"
+          class="font-display uppercase tracking-[0.14em] text-2xl font-bold text-burgundy text-center"
+        >
+          Core Platform Enhancements
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="bg-sand/75 border border-sand rounded-2xl p-6 space-y-2 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-dusty text-ink text-xs font-semibold">
+              Enhancement 01
+            </span>
+            <h3 class="font-display uppercase tracking-wider text-xl font-bold text-burgundy">
+              Thread Overview Panel
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Instant deterministic thread stats, OP reply filtering, and a visual branch minimap
+              that smooth-scrolls directly to deep discussions.
+            </p>
+          </article>
+
+          <article class="bg-sand/75 border border-sand rounded-2xl p-6 space-y-2 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-dusty text-ink text-xs font-semibold">
+              Enhancement 02
+            </span>
+            <h3 class="font-display uppercase tracking-wider text-xl font-bold text-burgundy">
+              Rule-Aware Composer
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Live debounced validation highlights broken rules before you hit publish, warns on
+              similar posts, and autosaves your draft locally.
+            </p>
+          </article>
+
+          <article class="bg-sand/75 border border-sand rounded-2xl p-6 space-y-2 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-dusty text-ink text-xs font-semibold">
+              Analytics &amp; Alerts
+            </span>
+            <h3 class="font-display uppercase tracking-wider text-xl font-bold text-burgundy">
+              Creator Dashboard
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Track 7-day posting activity, karma, community engagement, and manage your published
+              or archived threads from one calm workspace.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Feedback Form & Recent Feedback -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div
+          id="feedback-form-section"
+          class="bg-sand/85 border border-sand rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
+        >
+          <div>
+            <h2 class="font-display uppercase tracking-[0.14em] text-2xl font-bold text-burgundy">
+              Send Feedback
+            </h2>
+            <p class="text-xs text-ink/80 mt-1">
+              Every field is validated in real time and saved directly to MongoDB.
+            </p>
+          </div>
+
+          <form id="feedback-form" novalidate class="space-y-4">
+            <div class="space-y-1">
+              <label for="fb-name" class="block text-sm font-semibold text-burgundy">
+                Your Name
+              </label>
+              <input
+                id="fb-name"
+                name="name"
+                type="text"
+                required
+                placeholder="Jordan Taylor"
+                class="w-full rounded-xl bg-creme border border-sand px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy"
+              />
+              <p id="err-name" class="text-xs font-semibold text-burgundy hidden"></p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="fb-email" class="block text-sm font-semibold text-burgundy">
+                Email Address
+              </label>
+              <input
+                id="fb-email"
+                name="email"
+                type="email"
+                required
+                placeholder="jordan@example.com"
+                class="w-full rounded-xl bg-creme border border-sand px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy"
+              />
+              <p id="err-email" class="text-xs font-semibold text-burgundy hidden"></p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="fb-category" class="block text-sm font-semibold text-burgundy">
+                Feedback Category
+              </label>
+              <select
+                id="fb-category"
+                name="category"
+                class="w-full rounded-xl bg-creme border border-sand px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy"
+              >
+                <option value="ux">UX &amp; Design</option>
+                <option value="feature">Feature Request</option>
+                <option value="bug">Bug Report</option>
+                <option value="general">General Feedback</option>
+              </select>
+              <p id="err-category" class="text-xs font-semibold text-burgundy hidden"></p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="fb-message" class="block text-sm font-semibold text-burgundy">
+                Message
+              </label>
+              <textarea
+                id="fb-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Tell us what worked well or what we should refine next..."
+                class="w-full rounded-xl bg-creme border border-sand px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy"
+              ></textarea>
+              <p id="err-message" class="text-xs font-semibold text-burgundy hidden"></p>
+            </div>
+
+            <div
+              id="form-status"
+              aria-live="polite"
+              class="hidden rounded-xl px-4 py-3 text-sm font-medium"
+            ></div>
+
+            <button
+              id="submit-btn"
+              type="submit"
+              class="w-full py-2.5 px-6 rounded-full bg-burgundy text-creme text-sm font-semibold uppercase tracking-wider hover:bg-burgundy/90 focus:outline-none focus:ring-2 focus:ring-burgundy focus:ring-offset-2 focus:ring-offset-sand transition-colors"
+            >
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+
+        <div id="recent-feedback" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display uppercase tracking-[0.14em] text-2xl font-bold text-burgundy">
+              Recent Community Feedback
+            </h2>
+            <span id="feedback-count" class="text-xs font-semibold text-ink/75">Loading...</span>
+          </div>
+          <div id="feedback-list" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-sand bg-sand/60 py-6 text-center text-xs text-ink/80">
+      <p>
+        <span class="font-display uppercase tracking-widest text-sm font-bold text-burgundy mr-2">
+          Threadly
+        </span>
+        Built with HTML5, Tailwind CSS &amp; Vanilla JavaScript.
+      </p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
